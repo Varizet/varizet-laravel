@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0] - 2026-12-03
+
+- Supports Laravel 9 and 13 as well as 10, 11 and 12 (PHP 8.1+; Laravel 13 needs PHP 8.3). No API
+  changes.
+- Requires `varizet/varizet-php` ^1.1 (1.1.0 already used its one-click connect but allowed 1.0).
+
 ## [1.1.0] - 2026-10-29
 
 - `php artisan varizet:connect [--site] [--write-env] [--timeout]`: one-click connect. Prints the

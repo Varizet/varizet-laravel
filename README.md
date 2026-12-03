@@ -1,6 +1,6 @@
 # varizet/laravel
 
-Laravel 10, 11 and 12 integration for Varizet («واریزت»), on top of
+Laravel 9, 10, 11, 12 and 13 integration for Varizet («واریزت»), on top of
 [`varizet/varizet-php`](https://github.com/Varizet/varizet-php): auto-discovered service provider, `Varizet` facade,
 publishable config, a signed webhook route that dispatches Laravel events, and an artisan command
 that registers the webhook endpoint.
@@ -119,11 +119,13 @@ vendor/bin/phpunit
 # docker run --rm -v "$PWD":/app -w /app composer:2 sh -c 'composer update && vendor/bin/phpunit'
 ```
 
-CI runs Laravel 10 on PHP 8.1, 11 on PHP 8.2 and 12 on PHP 8.3. Inside the Varizet monorepo the SDK
-comes from `../sdk-php` through a Composer path repository and `bin/test-matrix.sh` runs the same
-legs in Docker; the standalone repository pulls `varizet/varizet-php` from GitHub. The Laravel 10 and
-11 legs disable Composer's advisory block: both majors are past their security support and every
-release has open advisories, so those legs only prove compatibility; apps on them should upgrade.
+CI runs Laravel 9 and 10 on PHP 8.1, 11 on PHP 8.2, 12 on PHP 8.3 and 13 on PHP 8.4. Inside the
+Varizet monorepo the SDK comes from `../sdk-php` through a Composer path repository and
+`bin/test-matrix.sh` runs every leg in Docker (Laravel 13 on PHP 8.3, its minimum); the standalone
+repository pulls `varizet/varizet-php` from GitHub. Laravel 9 only runs PHPUnit 9, so its leg uses
+`phpunit.l9.xml`, written by `bin/matrix-composer.php`. The Laravel 9, 10 and 11 legs disable
+Composer's advisory block: these majors are past their security support and their releases have
+open advisories, so those legs only prove compatibility; apps on them should upgrade.
 
 ---
 

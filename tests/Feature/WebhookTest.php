@@ -55,7 +55,10 @@ final class WebhookTest extends TestCase
         ];
     }
 
-    /** @param class-string $class */
+    /**
+     * @param class-string $class
+     * @dataProvider types (PHPUnit 9 on Laravel 9; PHPUnit 10+ reads the attribute)
+     */
     #[DataProvider('types')]
     public function testOrderEventsAreDispatched(string $type, string $class): void
     {

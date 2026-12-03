@@ -4,3 +4,4 @@
 /composer.lock
 /composer.l*.json
 /composer.l*.lock
+/phpunit.l*.xml
